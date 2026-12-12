@@ -10971,7 +10971,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3dmodels/CaseFront.step"
-			(hide yes)
 			(opacity 0.4200)
 			(offset
 				(xyz 36.8 53.3 -9)
@@ -22798,7 +22797,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C9900196740"
+		(property "LCSC" "C5353804"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23494,7 +23493,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3dmodels/CaseBack.step"
-			(hide yes)
 			(opacity 0.4800)
 			(offset
 				(xyz -20.4 -31.5 -9.25)
