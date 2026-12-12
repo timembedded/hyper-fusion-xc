@@ -1,0 +1,16 @@
+﻿# HyperFusion XC project handover
+
+HyperFusion XC is an MSX cartridge with an Altera FPGA and an ESP32-S3 for audio processing. The hardware prototype uses a Cyclone II. The final design targets a Cyclone 10 LP.
+
+## Current work as of 12 December 2026
+
+The enclosure is the current design focus. The reusable OpenSCAD base closes the old Carnivore2 CompactFlash and audio jack openings. The HyperFusion model adds openings for the current PCB. All four individual shells have rendered as closed meshes in OpenSCAD. A physical fit check with the board, card, plugs and MSX slot is still pending.
+
+Start a session by reading the [project instructions](../AGENTS.md) and running `git status --short` from the repository root to identify existing local changes. Follow the [enclosure guide](enclosure.md) for mechanical work or the [hardware and firmware guide](hardware-and-firmware.md) for electronics and software.
+
+## Keeping the handover current
+
+After a design decision or test, update the relevant guide with the hardware revision, supporting source or measurement, and the next open check. Update the dated summary above when the project status or priority changes.
+
+Verified STEP exports of both enclosures are available in [case/step](../case/step), including the individual shells and their assemblies.
+The HyperFusion board pocket and KiCad shell offsets now use the measured mounting shoulders. The bare board passed the digital seating and interference checks described in the enclosure guide. Physical fit remains to be tested.
