@@ -1,0 +1,14 @@
+(version 1)
+
+# Q1 pad 1 has room for only one resolved thermal spoke on F.Cu.
+(rule "Q1 source direct ground connection"
+  (layer "F.Cu")
+  (condition "A.Type == 'Pad' && A.Reference == 'Q1' && A.Pad_Number == '1' && A.NetName == 'GND'")
+  (constraint zone_connection solid))
+
+
+# J4 has two overlapping ground pads at a single solder land.
+(rule "J4 USB ground direct connection"
+  (layer "F.Cu")
+  (condition "A.Type == 'Pad' && A.Reference == 'J4' && (A.Pad_Number == 'A12' || A.Pad_Number == 'B1') && A.NetName == 'GND'")
+  (constraint zone_connection solid))

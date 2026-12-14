@@ -6,8 +6,10 @@ show_pcb = true;
 pcb_bottom = 7.55; // Flat bearing shoulders at H1 and H2 in shell s1
 pcb_thickness = 1.6;
 clearance = 0.4; // trial clearance per side
-usb_width = 9;
-usb_height = 3.4;
+usb_width = 8.94;
+j3_position = [179.76575,72.5]; // PCB footprint centre in KiCad coordinates
+usb_height = 3.16;
+usb_axis_height = 0.65; // From the mounting copper towards the component side
 card_width = 25;
 card_height = 3;
 jack_diameter = 6; // AX1 and AX2 barrel diameter before clearance
@@ -29,7 +31,14 @@ module board_profile(edge_gap=0,hole_radius=2.3) {
 }
 
 module pcb() {
-    translate([0,0,pcb_bottom]) linear_extrude(pcb_thickness) board_profile();
+    translate([0,0,pcb_bottom]) linear_extrude(pcb_thickness) difference() {
+        board_profile();
+        // U-shaped connector seats. KiCad defines the 0.15 mm inner corner radii.
+        for (seat = [[j3_position[0],j3_position[1],0],[192.7673,76.2,-90]]) {
+            translate(xy(seat[0],seat[1])) rotate(seat[2])
+                translate([-7,-4.57]) square([10.15,9.14]);
+        }
+    }
 }
 
 module board_pocket() {
@@ -65,8 +74,8 @@ module shell_half(n) {
                 rotate([0,90,0]) cylinder(h=18,d=1,$fn=48);
         }
         opening(136.6,74.95,pcb_bottom-card_height,card_width,card_height); // J2
-        opening(180.76575,69.55,pcb_bottom-usb_height,usb_width,usb_height); // J3 B.Cu
-        opening(194.875,75.05925,pcb_bottom+pcb_thickness,usb_width,usb_height,true); // J4 F.Cu
+        opening(j3_position[0],j3_position[1],pcb_bottom-usb_axis_height-usb_height/2,usb_width,usb_height); // J3 B.Cu
+        opening(192.7673,76.2,pcb_bottom+pcb_thickness+usb_axis_height-usb_height/2,usb_width,usb_height,true); // J4 F.Cu
     }
 }
 

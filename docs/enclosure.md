@@ -31,3 +31,9 @@ All four shells have passed the render check. Connector heights and clearances s
 ## STEP exports
 
 The [STEP directory](../case/step) contains both enclosure variants. Each assembly file holds two solids in their installed positions, in the s1 coordinate system. The individual s1 and s2 files use the OpenSCAD print orientations. These are faceted solids derived from the OpenSCAD meshes. The conversion used a 0.002 mm mesh simplification tolerance. All six exports were read back with OpenCascade and checked for solid validity, count and volume. Regenerate the exports after changing either source model.
+
+## Amphenol USB-C placement
+
+Both ports use the 12401948E412A mid-mount footprint. J3 is on B.Cu at (179.76575, 72.50) mm, rotation 0�. J4 is on F.Cu at (192.7673, 76.20) mm, rotation 90�. Footprint and board-level Edge.Cuts form both 9.14 mm wide seats. The port centreline is 0.65 mm from the mounting copper towards the component. The seats have constant width from the board edge to the rounded inner corners. The metal lips are flush with the local rear wall at x = -83.64 mm (J3) and side wall at y = 42.00 mm (J4) in assembly coordinates. The local connector STEP is the supplied manufacturer model aligned to the KiCad footprint.
+
+The rear opening follows the current J3 footprint and retains 0.40 mm nominal clearance per side. The updated assembly STEP has zero nominal overlap with J3 in the OpenCascade intersection test. Cable overmould fit remains to be tested.
