@@ -823,7 +823,7 @@
         "uuid": "dc7b2672-e830-4a16-8d9e-d44ab4cff2d4"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR27,#PWR30,#PWR90,Q2-3,R48-49,R57-59",
     "variants": []
   },
   "sheets": [
