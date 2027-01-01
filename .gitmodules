@@ -1,0 +1,3 @@
+[submodule "sub/som-fpga-lp"]
+	path = sub/som-fpga-lp
+	url = git@github.com:timembedded/som-fpga-lp.git

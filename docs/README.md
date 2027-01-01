@@ -14,7 +14,7 @@ Start a session by reading the [project instructions](../AGENTS.md) and running 
 
 ## Keeping the handover current
 
-After a design decision or test, update the relevant guide with the hardware revision, supporting source or measurement, and the next open check. Update the dated summary above when the project status or priority changes.
+After a design decision or test, update the relevant guide with the hardware revision, supporting source or measurement, and the next open check. Update the dated summary above when the project status or priority changes. Keep SOM design, review and sourcing details in the SOM repository. Link to its documentation from the baseboard handover.
 
 Verified STEP exports of both enclosures are available in [case/step](../case/step), including the individual shells and their assemblies.
 The HyperFusion board pocket and KiCad shell offsets now use the measured mounting shoulders. The bare board passed the digital seating and interference checks described in the enclosure guide. Physical fit remains to be tested.
